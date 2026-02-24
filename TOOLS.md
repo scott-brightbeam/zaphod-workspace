@@ -35,13 +35,25 @@ This file tracks what Zaphod has access to. Update it as new tools are added or 
 
 ### Channel Configuration
 
-- WhatsApp: primary channel for Scott communications
-- Self-chat mode: enabled
-- DM policy: allowlist
+- Telegram: sole channel for Scott communications
+- WhatsApp: removed (2026-02-16)
+- DM policy: pairing (Telegram)
 
 ### Calendar IDs
 
 [TO CONFIGURE once gog is installed]
+
+### Claude Code CLI (-p mode)
+
+Claude Code v2.1.42 installed. Key findings for non-interactive use:
+
+- **Always use `pty: true`** - the CLI expects a terminal even in print mode. Without it, commands hang indefinitely.
+- **Permission mode required for tools** - in `-p` mode there's no interactive prompt, so tool use blocks unless permissions are pre-approved:
+  - `--permission-mode acceptEdits` - auto-approves file read/write/edit (recommended default)
+  - `--dangerously-skip-permissions` - approves everything including bash (use when shell access needed)
+  - `--allowedTools "Read Write Edit"` - whitelist specific tools
+- **Working pattern:** `claude -p --permission-mode acceptEdits "prompt here"` with `pty: true` in exec options
+- **For bash-heavy tasks:** `claude -p --dangerously-skip-permissions "prompt here"` with `pty: true`
 
 ### Notes
 

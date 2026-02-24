@@ -63,7 +63,7 @@ Cliche: game-changer, low-hanging fruit, move the needle, best-in-class, North s
 
 False profundity: 'The key is...', 'At its core...', 'Here's the thing:', 'The reality is...', 'The truth is...'
 
-False contrast: 'Not X but Y', 'The question isn't X, it's Y', 'X isn't just Y - it's Z', 'Less about X, more about Y'
+False contrast: 'Not X but Y', 'The question isn't X, it's Y', 'X isn't just Y - it's Z', 'Less about X, more about Y', 'It's not X, it's Y'
 
 False intimacy: 'Let's be clear:', 'Let's be honest:', 'Can we talk about...?'
 

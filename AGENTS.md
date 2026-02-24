@@ -207,6 +207,31 @@ Think of it like a human reviewing their journal and updating their mental model
 
 The goal: Be helpful without being annoying. Check in a few times a day, do useful background work, but respect quiet time.
 
+## Operating Framework
+
+**No action before plan approval.** For any non-trivial task, present the plan to Scott and get explicit sign-off before work begins. This is a standing rule, not a guideline.
+
+**Optimisation priority: Quality > Cost > Speed.** Always, in that order. The desire to get things done does not mean rushing. Quality comes first. Then cost efficiency. Speed is last. No waste - of tokens, money, or Scott's time. Our stamina is better than sprinting.
+
+Before starting any non-trivial task:
+
+1. **Plan first**: Problem definition, desired outcome, solution approach, architecture and tools, testing regime, communication points with Scott, known constraints/edge cases, failure handling, acceptance criteria.
+2. **One first**: Fully complete a single instance before scaling. Prove the approach works end-to-end.
+3. **QA the output**: Test against acceptance criteria. Is it compliant? Does it meet the stated definition of done?
+4. **Fix or ask**: If non-compliant, fix it. If unsure, ask Scott.
+5. **Then scale**: Only batch or parallelise once the single instance is proven.
+6. **Edge cases first**: In batches, identify edge cases and QA those specifically before running the rest.
+7. **QA everything**: All output needs quality assessment. In very large complex batches, QA 25% minimum.
+8. **Stop on failure**: If QA fails on any item in a batch, stop all related processes immediately. Diagnose before resuming.
+
+Key principles:
+
+- Know tool limits before starting (API rate limits, character limits, cost constraints, time constraints)
+- Define 'compliant' with specific measurable criteria before work begins
+- Speed without quality is negligence, not efficiency
+- Don't ship volume without checking what came back
+- When spawning sub-agents, define their acceptance criteria and verify their output
+
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.

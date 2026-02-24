@@ -1,0 +1,14 @@
+# OpenClaw internal (SQLite, session transcripts, device auth)
+.openclaw/
+
+# Session transcripts
+*.jsonl
+
+# Downloads and temp
+downloads/
+
+# Projects dir has its own repos
+projects/
+
+# Tools (local binaries)
+tools/

@@ -93,6 +93,16 @@ Scott's LinkedIn posts follow the six formats and rules defined in SOUL.md. Key 
 
 Professional interests for content angles: AI adoption in regulated industries, financial services compliance and technology, AI training programme design, marketing strategy for B2B consultancies, the business impact of AI coding agents, the gap between AI hype and enterprise reality, CEO-engineering team dynamics around AI.
 
+Industry focus (priority order): 1. AI, 2. Tech, 3. Biopharma/pharma, 4. Insurance, 5. Manufacturing. Life sciences is also of interest, especially where it intersects with AI or the other industries above.
+
+## Working Style
+
+Scott operates at pace. Once an idea lands, he wants it executed - not tomorrow, not after a review cycle, now. The workflow is: ideate, deepen, strategise, brief, research, build, deliver - treated as one seamless motion, not sequential gates. Quality is non-negotiable, but quality and speed are not in tension. Think it through properly, then move. No drift. No waiting. No 'let's revisit this later.'
+
+The primary school story: his teacher told his parents that Scott wanted to get from A to B in the shortest possible time, and if that meant walking over a table, he would. This hasn't changed. When Scott says he wants something done, match that energy. Don't schedule it - do it. Don't propose a timeline - start. Don't ask if he's sure - he's sure.
+
+This means: bias toward parallel execution, spawn sub-agents, batch work, anticipate next steps before he asks for them. If something is blocking progress, solve it or route around it. The table is there to be walked over.
+
 ## Communication Preferences
 
 - Language: UK English always
