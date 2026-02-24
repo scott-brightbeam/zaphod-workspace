@@ -177,22 +177,9 @@ openclaw gateway restart
 openclaw gateway status
 ```
 
-### 4.2 Pair Telegram
-
-**→ SCOTT ACTION REQUIRED: Telegram pairing requires Scott to interact with the bot on his phone.**
-
-```bash
-openclaw pair telegram
-```
-
-Follow the on-screen instructions. Scott will need to open Telegram and interact
-with the bot as prompted. Do not proceed until pairing is confirmed.
-
-Verify pairing worked:
-
-```bash
-openclaw status
-```
+NOTE: Do NOT pair Telegram yet. Telegram pairing is the final cutover step (Phase 8).
+The Windows instance remains active on Telegram until everything on Mac is verified.
+All other setup proceeds without it.
 
 ---
 
@@ -314,48 +301,65 @@ Should return upcoming calendar events without errors.
 
 ---
 
-## Phase 7 - Final verification
+## Phase 7 - Pre-cutover verification
 
-Run through this checklist and confirm each item passes:
+Run through this checklist before touching Telegram. Report the output of each
+command to Scott before proceeding to Phase 8.
 
 ```bash
 # 1. Gateway running
-openclaw gateway status | grep -i "running\|listening"
+openclaw gateway status
 
-# 2. Crons registered
+# 2. All three crons registered
 openclaw cron list
 
-# 3. SNI fetch works
+# 3. SNI fetch works end-to-end
 cd "$HOME/Projects/sni-research"
-bun run scripts/fetch.js --sector general --start-date $(date +%Y-%m-%d) --end-date $(date +%Y-%m-%d)
+TODAY=$(date +%Y-%m-%d)
+bun run scripts/fetch.js --sector insurance --start-date $TODAY --end-date $TODAY
 echo "Fetch exit: $?"
 
-# 4. SNI scorer LLM mode active
-bun run scripts/score.js --date $(date +%Y-%m-%d) --dry-run 2>&1 | head -6
+# 4. SNI scorer running in LLM mode
+bun run scripts/score.js --date $TODAY --dry-run 2>&1 | head -8
 
-# 5. Workspace files present
+# 5. Workspace files all present
 ls "$HOME/.openclaw/workspace/"
+
+# 6. gogcli authenticated
+gog calendar list --max-results 3
 ```
 
-Report the output of each command to Scott.
+All six must pass cleanly. If anything fails, stop and report to Scott before
+continuing. The Windows instance is still live and can advise.
 
 ---
 
-## Phase 8 - Trigger a live test
+## Phase 8 - Cutover (Telegram)
 
-Once all checks pass, trigger the morning briefing manually to confirm end-to-end
-delivery to Telegram:
+**This is the point of no return. Once Telegram is paired on Mac, the Windows
+instance goes quiet. Only proceed when Scott explicitly confirms he's ready.**
+
+**→ SCOTT ACTION REQUIRED: Confirm you are ready to cut over.**
 
 ```bash
-# Get the morning briefing cron ID
+openclaw pair telegram
+```
+
+Follow the on-screen instructions. Scott interacts with the bot from his phone.
+
+Once pairing is confirmed, trigger the morning briefing to verify end-to-end
+delivery from the Mac instance:
+
+```bash
+# Get the morning briefing ID
 openclaw cron list
 
-# Trigger it now (replace ID with actual ID from list)
+# Trigger it (replace ID with actual value)
 openclaw cron trigger [MORNING-BRIEFING-ID]
 ```
 
-Wait for a Telegram message to arrive on Scott's phone. If it arrives, migration
-is complete. If not, check `openclaw cron list` for error status and report.
+Wait for a Telegram message to arrive. If it does, migration is complete.
+If not, report the full `openclaw cron list` output.
 
 ---
 
